@@ -80,7 +80,7 @@
 | 9 | Copiloto: deserción sesión 3–6 | SJL 20 % vs Comas 13.1 % con recomendación | ✅ |
 | 10 | `POST /api/channels/telegram` sin `x-hcg-secret` | 401 | ✅ |
 | 11 | Suite de 16 casos en producción | 16/16 (`EVAL-b7e31eee`) | ✅ |
-| 12 | Workflows n8n importados y activos | Indicador "n8n Connected" | ⏳ pendiente de importar |
+| 12 | Workflows n8n importados y activos | "n8n Connected"; chat web y no-show enrutados vía n8n | ✅ |
 
 ## 7. Comandos útiles
 
