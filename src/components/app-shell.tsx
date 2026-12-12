@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Activity, BrainCircuit, FlaskConical, RotateCcw, Scale, Stethoscope, Workflow, Database, Bot, Send } from "lucide-react";
+import { Activity, BrainCircuit, FlaskConical, RotateCcw, Scale, Stethoscope, Workflow, Database, Bot, Send, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePoll } from "@/hooks/use-poll";
 import { cn } from "@/lib/utils";
@@ -39,6 +39,17 @@ function Pill({ ok, warn, icon: Icon, label, detail }: { ok: boolean; warn?: boo
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
+  // La pantalla de acceso se muestra sin la barra (y sin consultar el estado de los servicios).
+  if (path === "/login") return <>{children}</>;
+  return <Shell path={path}>{children}</Shell>;
+}
+
+async function logout() {
+  await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+  window.location.assign("/login");
+}
+
+function Shell({ children, path }: { children: React.ReactNode; path: string }) {
   const { data: h } = usePoll<Health>("/api/health", 20000);
   const [resetting, setResetting] = useState<string | null>(null);
 
@@ -98,6 +109,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Button size="sm" variant="secondary" className="ml-1 bg-amber-300 text-[#0b2545] hover:bg-amber-200" onClick={reset} disabled={resetting === "Restaurando…"}>
               <RotateCcw className={cn("size-3.5", resetting === "Restaurando…" && "animate-spin")} />
               Restaurar Escenario Demoday
+            </Button>
+            <Button size="sm" variant="ghost" className="text-white/80 hover:bg-white/10 hover:text-white" onClick={logout} title="Cerrar sesión">
+              <LogOut className="size-3.5" />
+              Salir
             </Button>
           </div>
         </div>

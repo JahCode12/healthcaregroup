@@ -13,6 +13,11 @@ export function usePoll<T>(url: string | null, intervalMs = 2000) {
     const load = async () => {
       try {
         const r = await fetch(url, { cache: "no-store" });
+        if (r.status === 401) {
+          // Sesión vencida: volver a la pantalla de acceso.
+          window.location.assign(`/login?next=${encodeURIComponent(window.location.pathname)}`);
+          return;
+        }
         const j = await r.json();
         if (!alive) return;
         setState((s) => (r.ok ? { url, data: j, error: null } : { url, data: s.url === url ? s.data : null, error: j.error ?? `HTTP ${r.status}` }));

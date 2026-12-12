@@ -23,6 +23,10 @@
 | `HCG_COORDINATOR_PIN` | PIN para registrar el chat del coordinador HITL |
 | `N8N_WEBHOOK_BASE_URL` | Base de los webhooks de producción de n8n, p. ej. `https://TU-N8N/webhook` |
 | `APP_BASE_URL` | `https://healthcaregroup.vercel.app` |
+| `HCG_ADMIN_USER` / `HCG_ADMIN_PASSWORD` | Usuario y contraseña de la pantalla de acceso (toda la app y sus APIs quedan protegidas) |
+| `HCG_SESSION_SECRET` | Firma de la cookie de sesión (12 h, HttpOnly) |
+
+> **Acceso a la app:** toda página y API exige iniciar sesión. Las llamadas de n8n/Telegram entran con la cabecera `x-hcg-secret` y no necesitan sesión; las órdenes de ejemplo en `/sample-orders/` son públicas (ficticias). Cada intento de acceso queda en `audit_logs` (`login_exitoso` / `login_fallido`).
 
 ## 3. Puesta en marcha de n8n (una sola vez)
 
