@@ -58,7 +58,7 @@ function wf1() {
     "n8n-nodes-base.telegram",
     1.2,
     [1260, 100],
-    { resource: "callback", queryId: "={{ $json.callback_query_id }}", additionalFields: { text: "Decisión registrada ✅" } },
+    { resource: "callback", operation: "answerQuery", queryId: "={{ $json.callback_query_id }}", additionalFields: { text: "Decisión registrada ✅" } },
     { credentials: TG, onError: "continueRegularOutput" },
   );
   const replyCoord = tgSend("Responder al coordinador", [1480, 100], "={{ $('Cerebro Agéntico (Vercel)').item.json.chat_id }}", "={{ $('Cerebro Agéntico (Vercel)').item.json.reply_text }}");
